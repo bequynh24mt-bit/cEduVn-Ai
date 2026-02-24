@@ -1,0 +1,864 @@
+/* 
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    🎬 PRO MAX ANIMATION SYSTEM                                ║
+║              ChatGPT Pro • Apple Motion • Linear.app Style                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+*/
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  🔧 PROFESSIONAL CUBIC-BEZIER CURVES                                         */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+    /* Premium Easing Curves */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --spring-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Animation Durations */
+    --duration-instant: 0.1s;
+    --duration-fast: 0.2s;
+    --duration-normal: 0.35s;
+    --duration-slow: 0.5s;
+    --duration-slower: 0.7s;
+    
+    /* Color System */
+    --glow-primary: rgba(79, 70, 229, 0.4);
+    --glow-accent: rgba(6, 182, 212, 0.3);
+    --blur-light: 10px;
+    --blur-medium: 20px;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  1️⃣ MESSAGE ENTER ANIMATIONS                                                 */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+/* Message Row Base */
+.message-row {
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* AI Message Enter Animation */
+.message-row.ai-row {
+    animation: messageEnter 0.5s var(--ease-out-expo) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+}
+
+@keyframes messageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* User Message Enter Animation */
+.message-row.user-row {
+    animation: messageEnterUser 0.45s var(--ease-out-expo) forwards;
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+}
+
+@keyframes messageEnterUser {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Staggered Message Animation */
+.message-row:nth-child(1) { animation-delay: 0s; }
+.message-row:nth-child(2) { animation-delay: 0.08s; }
+.message-row:nth-child(3) { animation-delay: 0.16s; }
+.message-row:nth-child(4) { animation-delay: 0.24s; }
+.message-row:nth-child(5) { animation-delay: 0.32s; }
+
+/* Message Content Slide */
+.message-text {
+    will-change: transform, opacity;
+    transition: transform 0.3s var(--ease-out-quart), opacity 0.3s ease;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  2️⃣ AI TYPING INDICATOR - GRADIENT GLOW                                      */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+.typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    position: relative;
+}
+
+.typing-dots::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.1), transparent);
+    border-radius: 20px;
+    animation: typingGlow 2s ease-in-out infinite;
+}
+
+@keyframes typingGlow {
+    0%, 100% { opacity: 0.3; transform: scaleX(0.8); }
+    50% { opacity: 0.8; transform: scaleX(1); }
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #4f46e5 0%, #818cf8 50%, #06b6d4 100%);
+    background-size: 200% 200%;
+    border-radius: 50%;
+    animation: typingDot 1.4s var(--ease-in-out-expo) infinite;
+    position: relative;
+    box-shadow: 0 0 12px var(--glow-primary);
+}
+
+.typing-dots span:nth-child(1) {
+    animation-delay: 0s;
+    background-position: 0% 50%;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+    background-position: 50% 50%;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+    background-position: 100% 50%;
+}
+
+@keyframes typingDot {
+    0%, 100% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translateY(-6px) scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Gradient Animation for Dots */
+@keyframes typingGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  3️⃣ HOVER INTERACTIONS - MICRO MOTION                                        */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+/* Message Bubble Hover */
+.message-row:hover .message-text {
+    transform: translateY(-2px);
+}
+
+.message-row.ai-row:hover .message-text {
+    filter: drop-shadow(0 8px 20px rgba(79, 70, 229, 0.15));
+}
+
+.message-row.user-row:hover .message-text {
+    filter: drop-shadow(0 8px 16px rgba(79, 70, 229, 0.12));
+}
+
+/* Avatar Hover Effect */
+.avatar {
+    transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.avatar:hover {
+    transform: scale(1.1) rotate(3deg);
+}
+
+.ai-avatar:hover {
+    box-shadow: 0 0 20px var(--glow-primary), 0 0 40px rgba(6, 182, 212, 0.15);
+}
+
+.user-avatar:hover {
+    box-shadow: 0 0 16px var(--glow-primary);
+}
+
+/* History Item Hover - Parallax + Lift */
+.history-item {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s var(--ease-out-quart);
+    will-change: transform, background-color, box-shadow;
+}
+
+.history-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 8px;
+}
+
+.history-item:hover {
+    transform: translateX(4px) translateY(-1px);
+    background: rgba(79, 70, 229, 0.06);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+}
+
+.history-item:hover::before {
+    opacity: 1;
+}
+
+.history-item:active {
+    transform: translateX(2px) translateY(0);
+    transition-duration: 0.1s;
+}
+
+/* Suggestion Card Hover */
+.suggestion-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s var(--ease-out-expo);
+    will-change: transform, box-shadow, border-color;
+}
+
+.suggestion-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s var(--ease-out-quart);
+}
+
+.suggestion-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(79, 70, 229, 0.3);
+    box-shadow: 0 12px 32px rgba(79, 70, 229, 0.15), 0 0 0 1px rgba(79, 70, 229, 0.1);
+}
+
+.suggestion-card:hover::before {
+    left: 100%;
+}
+
+.suggestion-card .icon {
+    transition: transform 0.4s var(--ease-out-back);
+}
+
+.suggestion-card:hover .icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  4️⃣ INPUT FOCUS ANIMATION                                                    */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+.input-wrapper {
+    position: relative;
+    transition: all 0.4s var(--ease-out-quart);
+    will-change: box-shadow, border-color;
+}
+
+.input-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4, #818cf8, #4f46e5);
+    background-size: 300% 300%;
+    opacity: 0;
+    z-index: -1;
+    filter: blur(8px);
+    transition: opacity 0.4s ease;
+    animation: gradientBorder 4s ease infinite;
+}
+
+@keyframes gradientBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.input-wrapper:focus-within {
+    border-color: transparent;
+    box-shadow: 0 4px 24px rgba(79, 70, 229, 0.15), 0 0 0 1px rgba(79, 70, 229, 0.1);
+}
+
+.input-wrapper:focus-within::before {
+    opacity: 0.5;
+}
+
+/* Animated Border Line */
+.input-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4f46e5, #06b6d4, transparent);
+    transition: all 0.4s var(--ease-out-expo);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.input-wrapper:focus-within::after {
+    width: 100%;
+}
+
+/* Input Text Animation */
+#user-input {
+    transition: all 0.3s var(--ease-out-quart);
+}
+
+#user-input:focus {
+    transform: translateX(4px);
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  5️⃣ SEND BUTTON MOTION                                                       */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+#send-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s var(--ease-out-back);
+    will-change: transform, box-shadow, background;
+}
+
+/* Hover - Floating Effect */
+#send-btn:not(:disabled):hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4), 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* Arrow Icon Animation */
+#send-btn .arrow {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out-back);
+}
+
+#send-btn:not(:disabled):hover .arrow {
+    transform: translateY(2px) scale(1.2);
+}
+
+/* Click - Spring Bounce */
+#send-btn:not(:disabled):active {
+    transform: translateY(1px) scale(0.95);
+    animation: buttonPress 0.3s var(--spring-bounce);
+}
+
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.9); }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Ripple Effect */
+#send-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+}
+
+#send-btn:not(:disabled):active::before {
+    animation: buttonRipple 0.5s ease-out forwards;
+}
+
+@keyframes buttonRipple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Glow Pulse When Active */
+#send-btn:not(:disabled) {
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+    }
+    50% {
+        box-shadow: 0 2px 16px rgba(79, 70, 229, 0.5), 0 0 24px rgba(6, 182, 212, 0.2);
+    }
+}
+
+/* Disabled State */
+#send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transition: opacity 0.2s ease;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  6️⃣ SIDEBAR MOTION                                                           */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+.gpt-sidebar {
+    will-change: transform, opacity, box-shadow;
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+/* Sidebar Slide + Fade + Depth Shadow */
+@media (min-width: 992px) {
+    .gpt-sidebar {
+        animation: sidebarReveal 0.5s var(--ease-out-expo) forwards;
+        opacity: 0;
+        transform: translateX(-20px);
+        box-shadow: 4px 0 24px rgba(79,70,229,0.08);
+    }
+
+    @keyframes sidebarReveal {
+        0% {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+/* New Chat Button Animation */
+.new-chat-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s var(--ease-out-quart);
+    will-change: transform, box-shadow;
+}
+
+.new-chat-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(79, 70, 229, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo);
+}
+
+.new-chat-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.15);
+}
+
+.new-chat-btn:hover::before {
+    width: 200%;
+    height: 200%;
+}
+
+.new-chat-btn i {
+    transition: transform 0.3s var(--ease-out-back);
+}
+
+.new-chat-btn:hover i {
+    transform: rotate(90deg);
+}
+
+/* Sidebar Footer Animation */
+.sidebar-footer {
+    animation: sidebarFooterReveal 0.6s var(--ease-out-expo) 0.2s forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+@keyframes sidebarFooterReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* User Profile Hover */
+.user-profile {
+    transition: all 0.3s var(--ease-out-quart);
+}
+
+.user-profile:hover {
+    background: rgba(79, 70, 229, 0.08);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin: -8px -12px;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  7️⃣ SCROLL ANIMATION                                                          */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+.gpt-chat-container {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+}
+
+/* Custom Scrollbar with Animation */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(79, 70, 229, 0.3) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    transition: all 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(79, 70, 229, 0.4) 0%, rgba(6, 182, 212, 0.3) 100%);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #4f46e5 0%, #06b6d4 100%);
+    box-shadow: 0 0 10px var(--glow-primary);
+}
+
+/* Scroll Indicator Animation */
+.scroll-indicator {
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  8️⃣ PAGE LOAD ANIMATION                                                       */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+/* Initial Page Load */
+.gpt-layout {
+    animation: pageLoad 0.6s var(--ease-out-expo) forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+@keyframes pageLoad {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header Animation */
+.gpt-header {
+    animation: headerReveal 0.5s var(--ease-out-expo) 0.1s forwards;
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+@keyframes headerReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Welcome Screen Animation */
+.welcome-screen {
+    animation: welcomeReveal 0.7s var(--ease-out-expo) 0.2s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes welcomeReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Logo Animation */
+.logo-wrapper {
+    animation: logoReveal 0.6s var(--ease-out-back) 0.3s forwards;
+    opacity: 0;
+    transform: scale(0.8) rotate(-10deg);
+}
+
+@keyframes logoReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Suggestions Stagger Animation */
+.suggestion-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: suggestionReveal 0.5s var(--ease-out-expo) forwards;
+}
+
+.suggestion-card:nth-child(1) { animation-delay: 0.4s; }
+.suggestion-card:nth-child(2) { animation-delay: 0.5s; }
+.suggestion-card:nth-child(3) { animation-delay: 0.6s; }
+.suggestion-card:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes suggestionReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Input Area Animation */
+.gpt-input-area {
+    animation: inputAreaReveal 0.5s var(--ease-out-expo) 0.3s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes inputAreaReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  🏆 ADDITIONAL PREMIUM EFFECTS                                                 */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+/* Glassmorphism Effect */
+.gpt-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Model Badge Premium */
+.model-badge {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+    border: 1px solid rgba(79, 70, 229, 0.15);
+    overflow: hidden;
+}
+
+.model-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.model-badge:hover::before {
+    opacity: 1;
+}
+
+.model-badge:hover {
+    border-color: rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.15);
+}
+
+/* Sparkle Animation */
+.model-badge i {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1) rotate(0deg);
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.2) rotate(15deg);
+    }
+}
+
+/* Modal Animation */
+.modal.fade .modal-dialog {
+    transition: all 0.4s var(--ease-out-expo);
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.modal-content {
+    border: 1px solid rgba(79, 70, 229, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 40px rgba(79, 70, 229, 0.1);
+}
+
+/* Button Ripple in Modals */
+.modal .btn-primary {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s var(--ease-out-quart);
+}
+
+.modal .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transform: scale(0);
+    opacity: 0;
+}
+
+.modal .btn-primary:active::after {
+    animation: modalRipple 0.5s ease-out forwards;
+}
+
+@keyframes modalRipple {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  📱 RESPONSIVE OPTIMIZATIONS                                                  */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    /* Faster animations on mobile */
+    .message-row.ai-row,
+    .message-row.user-row {
+        animation-duration: 0.35s;
+    }
+    
+    .welcome-screen {
+        animation-duration: 0.5s;
+    }
+    
+    .suggestion-card {
+        animation-duration: 0.4s;
+    }
+    
+    /* Disable some effects on mobile for performance */
+    .input-wrapper::before {
+        display: none;
+    }
+    
+    #send-btn:not(:disabled) {
+        animation: none;
+    }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  ♿ ACCESSIBILITY - REDUCED MOTION                                             */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .gpt-layout,
+    .gpt-sidebar,
+    .gpt-header,
+    .welcome-screen,
+    .gpt-input-area {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────── */
+/*  🎯 UTILITY CLASSES                                                           */
+/* ───────────────────────────────────────────────────────────────────────────── */
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.4s var(--ease-out-expo) forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s var(--ease-out-back) forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* GPU Acceleration */
+.gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+}

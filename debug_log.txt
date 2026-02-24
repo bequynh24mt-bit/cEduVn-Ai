@@ -1,0 +1,28 @@
+Teacher Class: 7/4
+Teacher ID: 2
+
+--- Assignments ---
+ID: 23 | Title: S nguyn T | Target: 7 | Grade: 0 | Submissions: 2
+  - Sub ID: 11 | Student: Nguyn Thnh Vinh | Class: 7/4 
+  - Sub ID: 16 | Student: Nguyn Thnh Duy | Class: 7/1 
+ID: 24 | Title: Mng X Hi | Target: all | Grade: 0 | Submissions: 3
+  - Sub ID: 12 | Student: Nguyn Th Thnh Duy | Class: 7/4 
+  - Sub ID: 14 | Student: Nguyn Thnh Vinh | Class: 7/4 
+  - Sub ID: 15 | Student: Nguyn Thnh Duy | Class: 7/1 
+
+--- Students in Teacher Class ---
+ID: 3 | Name: Nguyn Thnh Vinh | Class: 7/4
+ID: 5 | Name: Nguyn Th Thnh Duy | Class: 7/4
+
+--- New Logic Calculation ---
+Assignment 23 Target: 7 Grade: None
+  - Filtering by class: 7
+  - Count after filters: 0
+  -> Final Eligible for Assign 23: 0
+Assignment 24 Target: all Grade: None
+  - No specific filter in first pass.
+  - Count after filters: 3
+  -> Final Eligible for Assign 24: 3
+Total Expected (New): 3
+Total Submitted: 5
+Rate (New): 167%
